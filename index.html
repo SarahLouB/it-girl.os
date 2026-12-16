@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f1efe9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="IT-GIRL OS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>THE IT-GIRL OS</title>
+<style>
+:root{--bg:#f1efe9;--paper:#fbfaf7;--ink:#242421;--muted:#77766f;--line:#dedbd2;--accent:#8b887e;--soft:#e8e5dd;--ok:#536b59;--danger:#985c54;--shadow:0 10px 30px #29251a0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:.005em}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 18px calc(88px + env(safe-area-inset-bottom))}
+header{padding:24px 2px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:10px;letter-spacing:.17em;color:var(--muted);font-weight:700;text-transform:uppercase}
+.brand{font-family:Georgia,serif;font-size:30px;letter-spacing:-.06em;line-height:1.05;margin:6px 0}
+.header-date{text-align:right;font-size:11px;color:var(--muted);line-height:1.6}
+.hero{margin:18px 0 16px;background:#d9d5cb;border-radius:4px;min-height:145px;padding:20px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff80;border-radius:50%;right:-30px;top:-75px}
+.hero:after{content:"";position:absolute;width:135px;height:135px;border:1px solid #ffffff80;border-radius:50%;right:5px;top:-48px}
+.hero .eyebrow,.hero h2,.hero p{position:relative;z-index:1}.hero h2{font:italic 27px/1.1 Georgia,serif;margin:7px 0 4px;max-width:270px}.hero p{font-size:12px;color:#55544e;margin:0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 18px}
+.metric,.panel,.card{background:var(--paper);border:1px solid var(--line);border-radius:5px;box-shadow:var(--shadow)}
+.metric{padding:12px}.metric strong{display:block;font:25px Georgia,serif}.metric span{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tabs{display:flex;gap:6px;overflow:auto;padding:4px 0 12px;scrollbar-width:none}.tabs button{white-space:nowrap;border:1px solid var(--line);background:transparent;padding:9px 13px;border-radius:30px;color:var(--muted);font-size:12px}.tabs button.active{background:var(--ink);border-color:var(--ink);color:white}
+main{min-height:50vh}.section-head{display:flex;justify-content:space-between;align-items:end;margin:16px 0 12px}.section-head h2{font:25px Georgia,serif;margin:0;letter-spacing:-.04em}.section-head p{font-size:11px;color:var(--muted);margin:3px 0 0}
+.panel{padding:16px;margin:12px 0}.panel h3{font-size:11px;text-transform:uppercase;letter-spacing:.13em;margin:0 0 12px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eeece6}.row:last-child{border:0}.row .grow{flex:1;min-width:0}.row small{display:block;color:var(--muted);font-size:11px}.row input[type=checkbox]{accent-color:var(--ink);width:18px;height:18px}
+.progress{height:5px;background:var(--soft);border-radius:8px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:var(--ink);width:0}
+label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}
+input:not([type=checkbox]),textarea,select{width:100%;border:1px solid var(--line);background:#fffefa;border-radius:4px;padding:11px;color:var(--ink);outline:none}
+textarea{min-height:75px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:white;padding:10px 14px;border-radius:4px;font-size:12px;margin-top:10px}
+.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.danger{border-color:#e4d4d0;color:var(--danger);background:transparent}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--soft);padding:4px 8px;border-radius:20px;font-size:10px;color:var(--muted)}
+.item-title{font-weight:600;font-size:13px}.muted{color:var(--muted);font-size:11px}
+.empty{padding:18px;text-align:center;color:var(--muted);font:italic 14px Georgia,serif}
+.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#f1efe9ed;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:9px 10px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px}
+.nav button{border:0;background:transparent;color:var(--muted);font-size:10px;padding:7px 9px;min-width:58px}.nav button b{display:block;font-size:17px;font-weight:400;margin-bottom:2px}.nav button.active{color:var(--ink)}
+.footer{font-size:10px;color:var(--muted);text-align:center;padding:18px}
+hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+@media(min-width:650px){.app{padding-left:28px;padding-right:28px}.hero{min-height:190px;padding:28px}.hero h2{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="eyebrow">The personal edition · no. 001</div><div class="brand">THE IT-GIRL OS.</div></div><div class="header-date" id="dateLabel"></div></header>
+<section class="hero"><div class="eyebrow">A life, well edited</div><h2>Less scrolling.<br>More living.</h2><p>Wellbeing · Identity · Lifestyle</p></section>
+<div class="metrics">
+ <div class="metric"><strong id="metricHabits">0%</strong><span>Daily habits</span></div>
+ <div class="metric"><strong id="metricMove">0</strong><span>Move minutes</span></div>
+ <div class="metric"><strong id="metricGoals">0/0</strong><span>Goals done</span></div>
+</div>
+<div class="tabs" id="tabs">
+ <button class="active" data-page="today">Today</button><button data-page="beauty">Beauty & body</button><button data-page="culture">Culture & style</button><button data-page="goals">Goals & challenges</button><button data-page="money">Money</button><button data-page="food">Food</button><button data-page="journal">Sleep & mood</button>
+</div>
+<main id="main"></main>
+<div class="footer">YOUR LIFE IS THE PROJECT. NOT YOUR APPEARANCE.</div>
+</div>
+<nav class="nav">
+<button class="active" data-page="today"><b>⌂</b>Today</button>
+<button data-page="beauty"><b>✳</b>Care</button>
+<button data-page="culture"><b>◇</b>Style</button>
+<button data-page="goals"><b>◎</b>Goals</button>
+<button data-page="money"><b>＄</b>Money</button>
+<button data-page="food"><b>♡</b>Food</button>
+<button data-page="journal"><b>☾</b>Journal</button>
+</nav>
+<script>
+const KEY='itgirl-os-v1';
+const today=()=>new Date().toISOString().slice(0,10);
+const defaultData=()=>({habits:['Morning skincare + SPF','Evening skincare','Drink enough water','Move my body','Eat proper meals','Read 10 pages','Keep scrolling intentional','Get enough sleep'],habitDays:{},am:['Cleanse','Moisturise','SPF'],pm:['Remove makeup / cleanse','Treatment if needed','Moisturise'],weeklyCare:['Hair mask','Nails and cuticle care','Wash makeup brushes','Change pillowcases','Body care'],careDone:{},workouts:[],media:[],challenges:[{name:'Read 20 minutes a day',done:false},{name:'Move regularly',done:false},{name:'Try four new recipes',done:false},{name:'Discover four new albums',done:false},{name:'Have two solo dates',done:false},{name:'Pause before non-essential purchases',done:false}],goals:[{name:'Build a consistent self-care routine',done:false},{name:'Get stronger and improve fitness',done:false},{name:'Read more books',done:false}],outfits:[],wishlist:[],budget:250,expenses:[],recipes:[],journal:[],settings:{month:new Date().toISOString().slice(0,7)}});
+let data;try{data={...defaultData(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){data=defaultData()}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderMetrics()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dayHabits(){return data.habitDays[today()]||[]}
+function renderMetrics(){let done=dayHabits().length,total=data.habits.length;document.getElementById('metricHabits').textContent=(total?Math.round(done/total*100):0)+'%';document.getElementById('metricMove').textContent=data.workouts.filter(x=>x.date===today()).reduce((a,x)=>a+Number(x.duration),0);document.getElementById('metricGoals').textContent=data.goals.filter(x=>x.done).length+'/'+data.goals.length}
+document.getElementById('dateLabel').innerHTML=new Date().toLocaleDateString(undefined,{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).toUpperCase().replace(',','<br>');
+let page='today';
+function section(title,sub=''){return `<div class="section-head"><div><h2>${title}</h2><p>${sub}</p></div></div>`}
+function panel(title,body){return `<section class="panel"><h3>${title}</h3>${body}</section>`}
+function field(label,id,placeholder='',type='text',value=''){return `<label>${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}" value="${esc(value)}">`}
+function btn(label,action,secondary=false){return `<button class="btn ${secondary?'secondary':''}" data-action="${action}">${label}</button>`}
+function list(items,empty='Nothing here yet.'){return items.length?items.join(''):`<div class="empty">${empty}</div>`}
+function render(){
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ let html='';
+ if(page==='today'){
+ let done=dayHabits();
+ html=section('Your day, your rules.','A little structure goes a long way.');
+ html+=panel('Daily checklist',`<div class="muted">${done.length} of ${data.habits.length} habits completed</div><div class="progress"><i style="width:${data.habits.length?done.length/data.habits.length*100:0}%"></i></div>`+
+ data.habits.map((h,i)=>`<div class="row"><input type="checkbox" data-habit="${i}" ${done.includes(h)?'checked':''}><div class="grow item-title">${esc(h)}</div><button class="btn secondary" data-remove-habit="${i}">×</button></div>`).join('')+
+ `<div class="formgrid">${field('Add a habit','newHabit','e.g. Take a walk')}</div>${btn('Add habit','addHabit',true)} ${btn('Reset today','resetHabits',true)}`);
+ html+=panel('Today’s intention',`${field('One thing that would make today feel successful','intention','Today I want to…')}${btn('Save intention','saveIntention',true)}<p class="muted" id="savedIntention">${esc(data.intention||'')}</p>`);
+ html+=panel('Quick check-in',`<div class="formgrid"><div>${field('Hours slept','quickSleep','8','number')}</div><div><label>Mood</label><select id="quickMood"><option>Good</option><option>Excellent</option><option>Okay</option><option>Low</option><option>Stressed</option><option>Tired</option></select></div></div>${btn('Save check-in','quickCheck')}`);
+ } else if(page==='beauty'){
+ html=section('Beauty & wellbeing.','Care for yourself without overcomplicating it.');
+ html+=panel('Morning skincare',data.am.map((x,i)=>`<div class="row"><input type="checkbox" data-care="am-${i}" ${data.careDone[today()]?.includes('am-'+i)?'checked':''}><div class="grow">${esc(x)}</div><button class="btn secondary" data-remove-am="${i}">×</button></div>`).join('')+field('Add a step','amNew','e.g. Vitamin C')+btn('Add morning step','addAm',true));
+ html+=panel('Evening skincare',data.pm.map((x,i)=>`<div class="row"><input type="checkbox" data-care="pm-${i}" ${data.careDone[today()]?.includes('pm-'+i)?'checked':''}><div class="grow">${esc(x)}</div><button class="btn secondary" data-remove-pm="${i}">×</button></div>`).join('')+field('Add a step','pmNew','e.g. Lip balm')+btn('Add evening step','addPm',true));
+ html+=panel('Weekly maintenance',data.weeklyCare.map((x,i)=>`<div class="row"><input type="checkbox" data-care="wk-${i}" ${data.careDone[today()]?.includes('wk-'+i)?'checked':''}><div class="grow">${esc(x)}</div></div>`).join(''));
+ html+=panel('Workout & movement log',`<div class="formgrid"><div>${field('Activity','workName','Strength training')}</div><div>${field('Minutes','workDuration','45','number')}</div></div>${field('Date','workDate','', 'date',today())}${btn('Log movement','addWorkout')}<hr>${list(data.workouts.map((w,i)=>`<div class="row"><div class="grow"><b>${esc(w.name)}</b><small>${esc(w.date)}</small></div><span class="chip">${w.duration} min</span><button class="btn secondary" data-del-work="${i}">×</button></div>`),'No movement logged yet.')}`);
+ } else if(page==='culture'){
+ html=section('Culture & personal style.','Collect things that make your life yours.');
+ html+=panel('Culture diary',`<div class="formgrid"><div>${field('Title / artist','mediaTitle','The Virgin Suicides')}</div><div><label>Type</label><select id="mediaType"><option>Book</option><option>Film</option><option>Album</option><option>Artist / band</option><option>Exhibition / place</option><option>Other</option></select></div></div><label>Your thoughts</label><textarea id="mediaThought" placeholder="What stayed with you?"></textarea>${btn('Add to diary','addMedia')}<hr>${list(data.media.map((m,i)=>`<div class="row"><div class="grow"><b>${esc(m.title)}</b><small>${esc(m.type)} · ${esc(m.thought)}</small></div><button class="btn secondary" data-del-media="${i}">×</button></div>`),'Your cultural archive starts here.')}`);
+ html+=panel('Wardrobe & outfit planner',`<div class="formgrid"><div><label>Occasion</label><select id="outOccasion"><option>Everyday</option><option>Work</option><option>Dinner / night out</option><option>Concert</option><option>Weekend</option><option>Special occasion</option></select></div><div>${field('Top / shirt','outTop','White shirt')}</div><div>${field('Bottom / skirt','outBottom','Black trousers')}</div><div>${field('Shoes','outShoes','Loafers')}</div></div>${field('Accessories','outAccessories','Silver hoops, belt…')}${btn('Save outfit','addOutfit')}<hr>${list(data.outfits.map((o,i)=>`<div class="row"><div class="grow"><b>${esc(o.occasion)}</b><small>${esc([o.top,o.bottom,o.shoes,o.accessories].filter(Boolean).join(' · '))}</small></div><button class="btn secondary" data-del-outfit="${i}">×</button></div>`),'No saved looks yet.')}`);
+ } else if(page==='goals'){
+ html=section('Goals & challenges.','Ambitious, but realistic enough to live with.');
+ html+=panel('Personal goals',data.goals.map((g,i)=>`<div class="row"><input type="checkbox" data-goal="${i}" ${g.done?'checked':''}><div class="grow">${esc(g.name)}</div><button class="btn secondary" data-del-goal="${i}">×</button></div>`).join('')+field('Add a goal','goalNew','Learn basic Swedish')+btn('Add goal','addGoal',true));
+ html+=panel('Monthly challenges',`<div class="muted">${data.challenges.filter(x=>x.done).length}/${data.challenges.length} completed</div><div class="progress"><i style="width:${data.challenges.length?data.challenges.filter(x=>x.done).length/data.challenges.length*100:0}%"></i></div>`+data.challenges.map((c,i)=>`<div class="row"><input type="checkbox" data-challenge="${i}" ${c.done?'checked':''}><div class="grow">${esc(c.name)}</div><button class="btn secondary" data-del-challenge="${i}">×</button></div>`).join('')+field('New challenge','challengeNew','Try a new hobby')+btn('Add challenge','addChallenge',true));
+ html+=panel('Progress snapshot',`<div class="formgrid"><div class="metric"><strong>${data.workouts.length}</strong><span>Activities logged</span></div><div class="metric"><strong>${data.media.length}</strong><span>Discoveries</span></div><div class="metric"><strong>${data.journal.length}</strong><span>Journal entries</span></div><div class="metric"><strong>${data.recipes.length}</strong><span>Saved recipes</span></div></div>`);
+ } else if(page==='money'){
+ let spent=data.expenses.reduce((a,x)=>a+Number(x.amount),0),left=Number(data.budget)-spent;
+ html=section('Money & mindful shopping.','Spend intentionally. Make room for what matters.');
+ html+=panel('Monthly budget',`${field('Monthly personal spending budget (SEK)','budgetInput','250','number',data.budget)}${btn('Update budget','updateBudget',true)}<div class="formgrid"><div class="metric"><strong>${spent.toFixed(0)} kr</strong><span>Spent</span></div><div class="metric"><strong>${left.toFixed(0)} kr</strong><span>Remaining</span></div></div><div class="progress"><i style="width:${data.budget>0?Math.min(100,spent/data.budget*100):0}%"></i></div>`);
+ html+=panel('Expense log',`${field('What did you buy?','expenseName','Coffee, skincare…')}${field('Amount (SEK)','expenseAmount','0','number')}${btn('Record expense','addExpense')}<hr>${list(data.expenses.map((x,i)=>`<div class="row"><div class="grow">${esc(x.name)}</div><b>${Number(x.amount).toFixed(0)} kr</b><button class="btn secondary" data-del-expense="${i}">×</button></div>`),'No expenses recorded.')}`);
+ html+=panel('Shopping wishlist',`${field('Item','wishName','Vintage leather bag')}${field('Estimated price (SEK)','wishPrice','0','number')}${btn('Add to wishlist','addWish')}<hr>${list(data.wishlist.map((w,i)=>`<div class="row"><div class="grow"><b>${esc(w.name)}</b><small>${w.price} kr · ${w.bought?'Purchased':'Wishlist'}</small></div><button class="btn secondary" data-bought="${i}">${w.bought?'Undo':'Bought'}</button><button class="btn secondary" data-del-wish="${i}">×</button></div>`),'Your wishlist is empty.')}`);
+ } else if(page==='food'){
+ html=section('Recipes & nutrition.','Good food, uncomplicated routines.');
+ html+=panel('Recipe collection',`${field('Recipe / meal','recipeName','Lentil soup, mushroom pasta…')}${btn('Save recipe','addRecipe')}<hr>${list(data.recipes.map((r,i)=>`<div class="row"><div class="grow">${esc(r)}</div><button class="btn secondary" data-del-recipe="${i}">×</button></div>`),'Your personal recipe book starts here.')}`);
+ html+=panel('A balanced plate',`<p class="muted">A flexible reminder, not a strict food rule.</p><div class="row"><div class="grow"><b>Vegetables & fruit</b><small>Add colour and fibre.</small></div><span class="chip">Plants</span></div><div class="row"><div class="grow"><b>Protein</b><small>Beans, lentils, eggs, fish, tofu, dairy or meat.</small></div><span class="chip">Fuel</span></div><div class="row"><div class="grow"><b>Carbohydrates</b><small>Potatoes, oats, rice, bread or pasta.</small></div><span class="chip">Energy</span></div><div class="row"><div class="grow"><b>Fats & flavour</b><small>Olive oil, nuts, seeds, herbs and sauces.</small></div><span class="chip">Enjoy</span></div>`);
+ } else if(page==='journal'){
+ html=section('Sleep & mood journal.','Notice patterns. Be kind to yourself.');
+ html+=panel('Daily check-in',`<div class="formgrid"><div>${field('Date','journalDate','', 'date',today())}</div><div>${field('Hours slept','sleepHours','8','number')}</div><div><label>Mood</label><select id="mood"><option>Good</option><option>Excellent</option><option>Okay</option><option>Low</option><option>Stressed</option><option>Tired</option></select></div><div><label>Energy (1–5)</label><select id="energy"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div></div><label>Reflection</label><textarea id="journalText" placeholder="How am I feeling? What went well? What do I need?"></textarea>${btn('Save reflection','addJournal')}<hr>${list(data.journal.map((j,i)=>`<div class="row"><div class="grow"><b>${esc(j.date)} · ${esc(j.mood)}</b><small>Sleep ${esc(j.sleep)}h · Energy ${esc(j.energy)}/5<br>${esc(j.text)}</small></div><button class="btn secondary" data-del-journal="${i}">×</button></div>`),'Your journal is waiting for its first entry.')}`);
+ html+=panel('Your data stays yours',`<p class="muted">Your entries are stored in this browser on this device. Export a backup occasionally, especially before changing phones or clearing Safari website data.</p>${btn('Export my data','exportData',true)} <label class="btn secondary" style="display:inline-block">Import backup<input id="importFile" type="file" accept="application/json" style="display:none"></label>`);
+ }
+ document.getElementById('main').innerHTML=html;renderMetrics();
+}
+function val(id){return document.getElementById(id)?.value?.trim()||''}
+function act(a){
+ switch(a){
+ case'addHabit':if(val('newHabit'))data.habits.push(val('newHabit'));break;
+ case'resetHabits':data.habitDays[today()]=[];break;
+ case'saveIntention':data.intention=val('intention');break;
+ case'quickCheck':data.journal.unshift({date:today(),sleep:val('quickSleep'),mood:val('quickMood'),energy:'—',text:'Quick check-in'});break;
+ case'addAm':if(val('amNew'))data.am.push(val('amNew'));break;
+ case'addPm':if(val('pmNew'))data.pm.push(val('pmNew'));break;
+ case'addWorkout':if(val('workName')&&Number(val('workDuration'))>0)data.workouts.unshift({name:val('workName'),duration:Number(val('workDuration')),date:val('workDate')||today()});break;
+ case'addMedia':if(val('mediaTitle'))data.media.unshift({title:val('mediaTitle'),type:val('mediaType'),thought:val('mediaThought')});break;
+ case'addOutfit':data.outfits.unshift({occasion:val('outOccasion'),top:val('outTop'),bottom:val('outBottom'),shoes:val('outShoes'),accessories:val('outAccessories')});break;
+ case'addGoal':if(val('goalNew'))data.goals.push({name:val('goalNew'),done:false});break;
+ case'addChallenge':if(val('challengeNew'))data.challenges.push({name:val('challengeNew'),done:false});break;
+ case'updateBudget':data.budget=Number(val('budgetInput'))||0;break;
+ case'addExpense':if(val('expenseName')&&Number(val('expenseAmount'))>0)data.expenses.unshift({name:val('expenseName'),amount:Number(val('expenseAmount'))});break;
+ case'addWish':if(val('wishName'))data.wishlist.unshift({name:val('wishName'),price:Number(val('wishPrice'))||0,bought:false});break;
+ case'addRecipe':if(val('recipeName'))data.recipes.unshift(val('recipeName'));break;
+ case'addJournal':data.journal.unshift({date:val('journalDate')||today(),sleep:val('sleepHours'),mood:val('mood'),energy:val('energy'),text:val('journalText')});break;
+ case'exportData':let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='it-girl-os-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url);return;
+ }
+ save();render();
+}
+document.addEventListener('click',e=>{
+ let nav=e.target.closest('[data-page]');if(nav){page=nav.dataset.page;render();return}
+ let b=e.target.closest('[data-action]');if(b){act(b.dataset.action);return}
+ let rm=e.target.closest('[data-remove-habit]');if(rm){data.habits.splice(+rm.dataset.removeHabit,1);save();render();return}
+ let simple=['am','pm'];for(let k of simple){let x=e.target.closest(`[data-remove-${k}]`);if(x){data[k].splice(+x.dataset['remove'+k[0].toUpperCase()+k.slice(1)],1);save();render();return}}
+ for(let [attr,arr] of [['del-work','workouts'],['del-media','media'],['del-outfit','outfits'],['del-goal','goals'],['del-challenge','challenges'],['del-expense','expenses'],['del-wish','wishlist'],['del-recipe','recipes'],['del-journal','journal']]){let x=e.target.closest(`[data-${attr}]`);if(x){data[arr].splice(+x.dataset[attr],1);save();render();return}}
+ let bought=e.target.closest('[data-bought]');if(bought){let i=+bought.dataset.bought;data.wishlist[i].bought=!data.wishlist[i].bought;save();render()}
+});
+document.addEventListener('change',e=>{
+ if(e.target.matches('[data-habit]')){let a=dayHabits(),h=data.habits[+e.target.dataset.habit];data.habitDays[today()]=e.target.checked?[...a,h]:a.filter(x=>x!==h);save();render()}
+ if(e.target.matches('[data-care]')){let a=data.careDone[today()]||[],k=e.target.dataset.care;data.careDone[today()]=e.target.checked?[...a,k]:a.filter(x=>x!==k);save();render()}
+ if(e.target.matches('[data-goal]')){data.goals[+e.target.dataset.goal].done=e.target.checked;save();render()}
+ if(e.target.matches('[data-challenge]')){data.challenges[+e.target.dataset.challenge].done=e.target.checked;save();render()}
+ if(e.target.id==='importFile'&&e.target.files[0]){let r=new FileReader();r.onload=()=>{try{data={...defaultData(),...JSON.parse(r.result)};save();render();alert('Backup imported.')}catch(err){alert('This backup file could not be read.')}};r.readAsText(e.target.files[0])}
+});
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{}));
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script>
+</body></html>
